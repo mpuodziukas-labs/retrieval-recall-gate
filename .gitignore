@@ -1,0 +1,10 @@
+.venv/
+build/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.bak
+*.orig
+.hypothesis/
+.verify/
+.verify-out/

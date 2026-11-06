@@ -1,0 +1,8 @@
+{
+  "k": 3,
+  "min_recall": 0.85,
+  "min_mrr": 0.9,
+  "psi_dim_cutoff": 0.25,
+  "max_centroid_shift": 0.05,
+  "max_psi_dims_over": 12
+}
