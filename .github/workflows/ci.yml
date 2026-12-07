@@ -13,8 +13,11 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements.txt
-      - run: pytest -q
-      - run: bash scripts/verify.sh
-      - run: bash scripts/verify.sh --selftest
+      - run: pip install --require-hashes -r requirements.txt
+      - run: make test
+      - run: make mutants
+      - name: results block matches the code
+        run: |
+          make regen
+          git diff --exit-code README.md
       - run: shellcheck scripts/verify.sh
