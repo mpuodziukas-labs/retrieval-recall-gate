@@ -17,7 +17,13 @@ that into a build failure:
 
 Everything is deterministic (seed 7) and runs without downloading a model.
 
-## Reproduce in one command
+## Quickstart
+
+```bash
+make test
+```
+
+From a fresh clone:
 
 ```bash
 git clone https://github.com/mpuodziukas-labs/retrieval-recall-gate
