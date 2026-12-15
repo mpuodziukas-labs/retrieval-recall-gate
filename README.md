@@ -32,7 +32,7 @@ an interpreter. Other targets:
 - `make mutants` plants defects in temp copies of the tree; each must turn the gate RED and the clean control must stay GREEN.
 - `make regen` rebuilds the results block below from the code.
 
-[SPEC.md](SPEC.md) lists each behaviour with the command that proves it.
+[SPEC.md](SPEC.md) lists each behaviour with the command that shows it.
 
 ## Results
 
@@ -103,7 +103,7 @@ model or dataset. See Limitations.
 - Recall and MRR together. Recall@k says whether the gold doc is in the window; MRR says how high it ranks. A change that moves gold down the list can keep recall flat while MRR falls.
 - PSI per dimension plus a centroid shift. The centroid catches a global move, PSI catches a change in a few dimensions that the mean hides. Cost: both need a few hundred samples per side.
 - Exit 1 on an empty corpus or empty sample. A gate that reports a pass on zero items is worse than none.
-- A synthetic corpus and a hashing embedder. The repo is reproducible offline in seconds. Cost: it proves the gate logic, not any model.
+- A synthetic corpus and a hashing embedder. The repo is reproducible offline in seconds. Cost: it shows the gate logic, not any model.
 
 ### Bring your own embedder
 
