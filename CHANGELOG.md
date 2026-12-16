@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-16 ci: actions pinned to full commit ids
 - 2026-12-15 docs: quickstart section in the README with the test command, and this changelog
 - 2026-12-14 docs: plain wording in the README
 - 2026-12-07 feat: senior pass with a spec, make test, mutants and regen targets
@@ -7,4 +8,3 @@
 ## 2026-12-16
 
 - docs: first-screen if/then block, control map with OSCAL file, plainer README prose
-
