@@ -2,6 +2,28 @@
 
 [![CI](https://github.com/mpuodziukas-labs/retrieval-recall-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/mpuodziukas-labs/retrieval-recall-gate/actions/workflows/ci.yml)
 
+<!-- if-then:begin sha=27187b73 -->
+Turns the retrieval gate RED when the embedding distribution shifts past its ceilings.
+
+| if | then | expect |
+|---|---|---|
+| you want to see the bundled shifted sample trip the drift check with exit 1 | run `bash scripts/planted-demo.sh` | exit 1, last lines below |
+
+```text
+corpus seed=7: 120 docs, 80 queries, 240 gold links, drift samples 400/400/400
+drift drift_baseline -> drift_shifted: 400 vs 400 samples
+centroid cosine shift 1.0023, ceiling 0.0500 FAIL
+dims with PSI > 0.25: 455/1024, ceiling 12/1024 FAIL
+DRIFT RED
+```
+
+| caught | limit |
+|---|---|
+| centroid cosine shift 1.0023 against a ceiling of 0.0500; most dims exceed the 0.25 PSI limit against a ceiling of 12 dims; DRIFT RED | Synthetic corpus and a hashing vectorizer with no semantics; small n makes the floors coarse. |
+
+Exit 1 here is the gate holding this repo's own planted cases. It does not grade any other result.
+<!-- if-then:end -->
+
 A small, offline gate that fails a build when retrieval quality or the embedding distribution moves.
 
 ## The problem
